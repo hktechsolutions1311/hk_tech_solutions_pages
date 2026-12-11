@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Page Not Found | HK Tech Solutions</title>
+<style>
+  body { margin: 0; background: #f8f3ea; color: #0f0f0f; font: 1rem/1.6 system-ui, sans-serif; }
+  main { width: min(100% - 3rem, 40rem); margin: clamp(3rem, 12vw, 8rem) auto; }
+  h1 { font: 600 clamp(2.4rem, 7vw, 4.5rem)/1.1 Georgia, serif; margin: .6rem 0; }
+  a { color: #55090a; }
+</style>
+</head>
+<body>
+<main>
+  <p>HK Tech Solutions</p>
+  <h1>Page not found</h1>
+  <p>Find our services and approach on the homepage.</p>
+  <a id="home-link" href="/">Back to home</a>
+</main>
+<script>
+  const project = location.pathname.split('/')[1];
+  if (location.hostname.endsWith('.github.io') && project) {
+    const home = '/' + project + '/';
+    fetch(home + 'assets/mark.svg', { method: 'HEAD' })
+      .then((response) => {
+        if (response.ok && response.headers.get('content-type')?.includes('image/svg+xml')) {
+          document.getElementById('home-link').href = home;
+        }
+      })
+      .catch(() => {});
+  }
+</script>
+</body>
+</html>

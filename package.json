@@ -1,0 +1,12 @@
+{
+  "name": "hk-tech-solutions",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/preview.mjs",
+    "check": "node scripts/check.mjs",
+    "build:sites": "node scripts/build-worker.mjs"
+  }
+}
